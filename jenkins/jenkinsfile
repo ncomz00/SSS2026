@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repository') {
+            steps {
+                git branch: 'main', url: 'https://github.com/ncomz00/SSS2026.git'
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -t banking-be:v1 ./backend'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -t banking-fe:v1 ./frontend'
+            }
+        }
+    }
+}
